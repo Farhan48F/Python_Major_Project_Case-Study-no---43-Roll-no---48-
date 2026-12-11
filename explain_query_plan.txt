@@ -1,0 +1,10 @@
+=== EXPLAIN QUERY PLAN Comparison ===
+Target Query: reservations JOIN payments WHERE guest_id=42 AND status='Checked-Out' AND payment_status='Paid'
+
+BEFORE INDEXES:
+  - SCAN p
+  - SEARCH r USING INTEGER PRIMARY KEY (rowid=?)
+
+AFTER INDEXES (idx_res_guest_status, idx_pay_res_status):
+  - SEARCH r USING INDEX idx_res_guest_status (guest_id=? AND status=?)
+  - SEARCH p USING INDEX idx_pay_res_status (reservation_id=? AND payment_status=?)
